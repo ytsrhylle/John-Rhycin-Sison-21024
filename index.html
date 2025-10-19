@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Robot | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1><span class="mr">MR.</span> <span class="robot">ROBOT</span></h1>
+    <nav>
+      <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#testimonials">Testimonial</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <div class="intro">
+      <h2>Yohann Rhycin</h2>
+      <h1>Business, Circuit board.<br> AI, Machine Learning</h1>
+      <p>
+        I am a simple student in Bestlink College of the Philippines that has huge dreams.
+        I want to become a Professional Computer Engineer someday, empowering solutions
+        that connect opportunities with possibilities.
+      </p>
+      <a href="https://www.facebook.com/yohann.659" target="_blank">
+        <button>CONTACT ME</button>
+      </a>
+    </div>
+    <img src="Rhycin.png" alt="Profile Photo" />
+  </section>
+
+  <section id="skills">
+    <h2><span class="ski">SKI</span><span class="lls">LLS</span></h2>
+    <a href="#home" class="home-btn">Home</a>
+    <div class="certs">
+      <img src="skillsphp.png" alt="PHP Certificate" />
+      <img src="projplanskills.png" alt="Project Planning Certificate" />
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2><span class="proj">PROJ</span><span class="ects">ECTS</span></h2>
+    <a href="#home" class="home-btn">Home</a>
+    <div class="gallery">
+      <div class="card" data-video="deautherwifi.mp4">
+        <img src="ESP32Innovation.jpg" alt="ESP32" />
+        <h3>ESP32</h3>
+        <p>Innovation</p>
+      </div>
+      <div class="card">
+        <img src="ArduinoUno.jpg" alt="Arduino" />
+        <h3>Arduino</h3>
+        <p>Uno</p>
+      </div>
+      <div class="card">
+        <img src="ESP8266IoTDevelopment.jpg" alt="ESP8266 IoT" />
+        <h3>ESP8266 & IoT</h3>
+        <p>Development</p>
+      </div>
+      <div class="card" data-video="deautherfacebook2.mp4">
+        <img src="BruceFlashFirmware.jpg" alt="Bruce Flash" />
+        <h3>Bruce Flash</h3>
+        <p>Firmware</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <center><h2>Testimonials</h2></center>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <img src="testing/juaqin.jpg" alt="Juaqin" />
+        <p>"Very professional and delivered the project on time!"</p>
+        <h4>▬ El Chapo</h4>
+      </div>
+      <div class="testimonial-card">
+        <img src="testing/pablosss.jpg" alt="Pablo" />
+        <p>"Great communication and high-quality work. Highly recommended."</p>
+        <h4>▬ Pablo Escobar</h4>
+      </div>
+      <div class="testimonial-card">
+        <img src="testing/fuentes.jpg" alt="Fuentes" />
+        <p>"Creative and skilled on IoT, ESP32. I’m happy with the results!"</p>
+        <h4>▬ Amado Fuentes</h4>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 Mr. Robot | All rights reserved.</footer>
+
+  <div class="video-popup" id="videoPopup">
+    <div class="video-popup-content">
+      <span id="closePopup">&times;</span>
+      <video id="videoFrame" controls></video>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll(".card");
+    const popup = document.getElementById("videoPopup");
+    const videoFrame = document.getElementById("videoFrame");
+    const closePopup = document.getElementById("closePopup");
+
+    cards.forEach(card => {
+      card.addEventListener("click", () => {
+        const videoURL = card.getAttribute("data-video");
+        if (videoURL) {
+          videoFrame.src = videoURL;
+          popup.classList.add("show");
+          videoFrame.play();
+        }
+      });
+    });
+
+    closePopup.addEventListener("click", () => {
+      popup.classList.remove("show");
+      videoFrame.pause();
+      videoFrame.src = "";
+    });
+
+    popup.addEventListener("click", (e) => {
+      if (e.target === popup) {
+        popup.classList.remove("show");
+        videoFrame.pause();
+        videoFrame.src = "";
+      }
+    });
+  </script>
+</body>
+</html>

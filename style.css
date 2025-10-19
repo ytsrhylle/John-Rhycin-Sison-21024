@@ -1,0 +1,293 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+  scroll-behavior: smooth;
+}
+body {
+  background: url("Background.png") no-repeat center center/cover;
+  color: white;
+  background-attachment: fixed;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.7);
+}
+header h1 {
+  font-size: 3rem; 
+}
+
+header h1 .mr {
+  color: #66010f;
+  font-weight: bold;
+}
+
+header h1 .robot {
+  color: white;
+  font-weight: bold;
+}
+
+nav a {
+  margin-left: 20px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav a:hover {
+  color: #66010f;
+}
+
+section {
+  min-height: 100vh;
+  padding: 100px 50px 50px;
+}
+
+#home {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#home .intro {
+  max-width: 55%;
+}
+#home h2 {
+  color: #66010f;
+  font-size: 3rem;
+}
+#home h1 {
+  font-size: 7rem;
+  margin: 15px 0;
+}
+#home p {
+  margin: 10px 0;
+  line-height: 1.5rem;
+}
+#home button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: white;
+  color: #66010f;
+  border: none;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#home button:hover {
+  transform: scale(1.1);
+}
+#home img {
+  width: 500px;
+  border-radius: 20px;
+}
+
+#skills h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+}
+#skills h2 .ski {
+  color:#66010f;
+}
+#skills h2 .lls {
+  color: white;
+}
+#skills .home-btn {
+  display: block;
+  margin: 10px 0;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+}
+#skills .certs {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+#skills img {
+  width: 700px;
+  border-radius: 5px;
+  transition: transform 0.3s;
+}
+#skills img:hover {
+  transform: scale(1.05);
+}
+
+#projects h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+}
+#projects h2 .proj {
+  color: #66010f;
+}
+#projects h2 .ects {
+  color: white;
+}
+
+#projects .home-btn {
+  display: block;
+  margin: 10px 0;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+}
+#projects .gallery {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+#projects .card {
+  text-align: center;
+}
+#projects img {
+  width: 350px;
+  height: 500px;
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+#projects img:hover {
+  transform: scale(1.20);
+}
+#projects h3 {
+  margin-top: 10px;
+  color: white;
+  font-size: 3rem;
+}
+#projects p {
+  color: #66010f;
+  font-weight: bold;
+  font-size: 2rem;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonial-card {
+  background-color: darkred;
+  color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  font-style: italic;
+  text-size-adjust: 50%;
+  display: flex;
+  flex-direction: column;
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background: rgba(0,0,0,0.7);
+  font-size: 0.9rem;
+}
+
+.video-popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;    
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.video-popup.show {
+  display: flex;
+  opacity: 1;
+}
+
+.video-popup-content {
+  position: relative;
+  background: #000;
+  padding: 10px;
+  border-radius: 10px;
+  max-width: 90%;
+  max-height: 90%;
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+  animation: popupFadeIn 0.4s ease;
+}
+
+.video-popup video {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+#closePopup {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+#closePopup:hover {
+  transform: scale(1.2);
+  color: #66010f;
+}
+
+@keyframes popupFadeIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2rem;
+  }
+  nav a {
+    margin-left: 10px;
+    font-size: 0.9rem;
+  }
+  section {
+    padding: 80px 20px 40px;
+  }
+  #home h1 {
+    font-size: 3rem;
+  }
+  #home h2 {
+    font-size: 2rem;
+  }
+  #projects img {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+  }
+  #skills .certs, #projects .gallery, #testimonials .certs {
+    gap: 15px;
+  }
+}
